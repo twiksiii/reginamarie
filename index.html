@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CMU COR - Login</title>
+
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 20px;
+}
+
+.login-card {
+	display: flex;
+	width: 800px;
+	height: 500px;
+	border-radius: 15px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+	overflow: hidden;
+}
+
+/* LEFT SIDE - NAVY BLUE BRANDING */
+.branding-section {
+	background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+	color: white;
+	padding: 50px 40px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	width: 50%;
+	text-align: center;
+}
+
+.branding-section .logo-placeholder {
+	width: 80px;
+	height: 80px;
+	background: rgba(255, 255, 255, 0.2);
+	border-radius: 50%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin-bottom: 20px;
+	font-size: 40px;
+}
+
+.branding-section h2 {
+	font-size: 24px;
+	margin-bottom: 10px;
+	font-weight: bold;
+	color: black;
+}
+
+.branding-section p {
+	font-size: 13px;
+	opacity: 0.9;
+	line-height: 1.6;
+	color: black;
+}
+
+/* RIGHT SIDE - WHITE FORM */
+.form-section {
+	background: white;
+	padding: 50px 40px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: 50%;
+}
+
+.form-section h1 {
+	font-size: 24px;
+	color: black;
+	margin-bottom: 30px;
+	font-weight: bold;
+}
+
+.form-group {
+	margin-bottom: 20px;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 8px;
+	font-weight: bold;
+	color: black;
+	font-size: 14px;
+}
+
+.form-group input {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid #ddd;
+	border-radius: 5px;
+	font-size: 14px;
+	transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus {
+	outline: none;
+	border-color: #1a237e;
+	box-shadow: 0 0 5px rgba(26, 35, 126, 0.2);
+}
+
+.login-btn {
+	width: 100%;
+	padding: 12px;
+	background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+	color: white;
+	border: none;
+	border-radius: 5px;
+	font-size: 16px;
+	font-weight: bold;
+	cursor: pointer;
+	transition: transform 0.2s, box-shadow 0.2s;
+	margin-top: 10px;
+}
+
+.login-btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 5px 15px rgba(26, 35, 126, 0.3);
+}
+
+.login-btn:active {
+	transform: translateY(0);
+}
+
+.error-message {
+	color: #d32f2f;
+	font-size: 13px;
+	margin-top: 15px;
+	text-align: center;
+	display: none;
+	padding: 10px;
+	background: #ffebee;
+	border-radius: 5px;
+	border-left: 4px solid #d32f2f;
+}
+
+.success-message {
+	color: #388e3c;
+	font-size: 13px;
+	margin-top: 15px;
+	text-align: center;
+	display: none;
+	padding: 10px;
+	background: #e8f5e9;
+	border-radius: 5px;
+	border-left: 4px solid #388e3c;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	.login-card {
+		flex-direction: column;
+		width: 100%;
+		height: auto;
+	}
+
+	.branding-section,
+	.form-section {
+		width: 100%;
+		padding: 40px 30px;
+	}
+
+	.branding-section {
+		padding: 30px;
+	}
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+	<!-- LEFT SIDE - BRANDING -->
+	<div class="branding-section">
+		<div class="logo-placeholder">🎓</div>
+		<h2>City of Malabon University</h2>
+		<p>Certificate of Registration System</p>
+	</div>
+
+	<!-- RIGHT SIDE - FORM -->
+	<div class="form-section">
+		<h1>Student Portal Log-in</h1>
+		
+		<form id="loginForm">
+			<div class="form-group">
+				<label for="name">Student Name:</label>
+				<input type="text" id="name" name="name" placeholder="Enter your full name" required>
+			</div>
+
+			<div class="form-group">
+				<label for="studentNumber">Student Number:</label>
+				<input type="text" id="studentNumber" name="studentNumber" placeholder="Enter your student number" required>
+			</div>
+
+			<div class="form-group">
+				<label for="section">Section:</label>
+				<input type="text" id="section" name="section" placeholder="Enter your section" required>
+			</div>
+
+			<button type="button" class="login-btn" onclick="validateLogin()">Log In</button>
+
+			<div class="error-message" id="errorMessage"></div>
+			<div class="success-message" id="successMessage"></div>
+		</form>
+	</div>
+</div>
+
+<script>
+// Student Credentials Object
+const studentCredentials = {
+	name: "BALDOS, REGINA MARIE",
+	studentNumber: "2025-05-00434",
+	section: "BSBAHRM 3A"
+};
+
+function validateLogin() {
+	const nameInput = document.getElementById("name").value.trim().toUpperCase();
+	const studentNumberInput = document.getElementById("studentNumber").value.trim().toUpperCase();
+	const sectionInput = document.getElementById("section").value.trim().toUpperCase();
+
+	const errorMessage = document.getElementById("errorMessage");
+	const successMessage = document.getElementById("successMessage");
+
+	errorMessage.style.display = "none";
+	successMessage.style.display = "none";
+
+	if (nameInput === studentCredentials.name &&
+		studentNumberInput === studentCredentials.studentNumber &&
+		sectionInput === studentCredentials.section) {
+		
+		successMessage.textContent = "Login successful! Redirecting...";
+		successMessage.style.display = "block";
+		
+		setTimeout(function() {
+			window.location.href = "grades.html";
+		}, 1500);
+	} else {
+		errorMessage.textContent = "Invalid credentials. Please check your information and try again.";
+		errorMessage.style.display = "block";
+	}
+}
+
+// Allow Enter key to trigger login
+document.getElementById("loginForm").addEventListener("keypress", function(event) {
+	if (event.key === "Enter") {
+		validateLogin();
+	}
+});
+</script>
+
+</body>
+</html>

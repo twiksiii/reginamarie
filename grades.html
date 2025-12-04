@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CMU COR - Student Grades</title>
+
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background: #f5f5f5;
+	padding: 20px;
+}
+
+.container {
+	width: 950px;
+	margin: auto;
+	background: white;
+	padding: 40px 50px;
+	border-radius: 10px;
+	box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header-top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 30px;
+}
+
+.logout-btn {
+	padding: 10px 25px;
+	background: linear-gradient(135deg, #275293 0%, #275293 100%);
+	color: white;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	font-size: 14px;
+	font-weight: bold;
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.logout-btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 5px 15px #5478cd4d;
+}
+
+/* HEADER AREA */
+.header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 25px;
+	padding-bottom: 20px;
+	border-bottom: 2px solid #e0e0e0;
+}
+
+.header img {
+	height: 90px;
+}
+
+.title {
+	text-align: center;
+	flex: 1;
+}
+
+.title h1 {
+	margin: 0 0 5px 0;
+	font-size: 22px;
+	color: black;
+	font-weight: bold;
+}
+
+.title p {
+	margin: 3px 0;
+	font-size: 13px;
+	color: black;
+}
+
+.subtitle {
+	margin-top: 10px;
+	font-size: 13px;
+	color: black;
+	font-weight: bold;
+}
+
+.info {
+	margin-top: 20px;
+	font-size: 14px;
+	line-height: 1.8;
+	margin-bottom: 25px;
+	padding: 15px;
+	background: #f9f9f9;
+	border-radius: 5px;
+}
+
+.info-row {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 8px;
+	flex-wrap: wrap;
+}
+
+.info-row span {
+	color: black;
+	flex: 1;
+	min-width: 300px;
+}
+
+.info-row span:last-child {
+	text-align: right;
+	margin-left: 20px;
+}
+
+/* TABLE */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 25px 0;
+	font-size: 13px;
+}
+
+table th, table td {
+	border: 1px solid #999;
+	padding: 12px;
+	text-align: left;
+}
+
+table th {
+	background: white;
+	color: black;
+	font-weight: bold;
+}
+
+table tbody tr {
+	color: black;
+}
+
+table tbody tr:nth-child(even) {
+	background-color: #f9f9f9;
+}
+
+table tbody tr:hover {
+	background-color: #f0f0f0;
+}
+
+.total-row td {
+	background-color: #e8eaf6;
+	font-weight: bold;
+	border-top: 2px solid whitesmoke;
+}
+
+.total-row td:first-child,
+.total-row td:nth-child(2) {
+	background-color: whitesmoke;
+	color: black;
+}
+
+.footer-sign {
+	margin-top: 50px;
+	text-align: right;
+	font-weight: bold;
+	font-size: 14px;
+	padding-top: 20px;
+	border-top: 1px solid #e0e0e0;
+}
+
+.footer-sign p {
+	margin: 5px 0;
+	color: black;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	.container {
+		width: 100%;
+		padding: 25px;
+	}
+
+	.header {
+		flex-wrap: wrap;
+		justify-content: center;
+	}
+
+	.header img {
+		height: 70px;
+		margin: 10px;
+	}
+
+	.info-row {
+		flex-direction: column;
+	}
+
+	.info-row span:last-child {
+		text-align: left;
+		margin-left: 0;
+		margin-top: 5px;
+	}
+
+	table {
+		font-size: 12px;
+	}
+
+	table th, table td {
+		padding: 8px;
+	}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+	<div class="header-top">
+		<div></div>
+		<button class="logout-btn" onclick="logout()">Logout</button>
+	</div>
+
+	<div class="header">
+		<img src="c:\Users\Abeju\Downloads\cmu-logo.jpg" alt="CMU Logo">
+		<div class="title">
+			<h1>CITY OF MALABON UNIVERSITY</h1>
+			<p>Pampano Cor. Maya-Maya St. Longos, Malabon City</p>
+			<div class="subtitle">CERTIFICATE OF REGISTRATION</div>
+			<div class="subtitle">SY 2025-2026, 2ND SEMESTER</div>
+		</div>
+		<img src="c:\Users\Abeju\Downloads\catmon-logo.jpg" alt="Catmon Logo">
+	</div>
+
+	<!-- STUDENT INFO -->
+	<div class="info">
+		<div class="info-row">
+			<span><b>Student No:</b> 2025-05-00434</span>
+			<span><b>Section:</b> BSBAHRM 3A</span>
+		</div>
+
+		<div class="center">
+			<span><b>Program:</b> Bachelor Of Science in Business Administration Major In Human Resource Management</span>
+		</div>
+
+		<div class="centered-info-row">
+			<span><b>Name:</b> BALDOS, REGINA MARIE</span>
+		</div>
+	</div>
+
+	<!-- GRADES TABLE -->
+	<table>
+		<thead>
+			<tr>
+				<th>Course Code</th>
+				<th>Course</th>
+				<th>Units</th>
+				<th>Section</th>
+				<th>Final Grade</th>
+				<th>Decimal Grade</th>
+				<th>Room</th>
+				<th>Faculty</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr><td>CBM 121</td><td>OPERATIONS MANAGEMENT AND TOM</td><td>3</td><td>BSBAHRM 1B</td><td>80.7</td><td>2.00</td><td>P</td><td>UBERTY GUTIERREZ</td></tr>
+			<tr><td>ELH 121</td><td>ADVANCE MANAGEMENT</td><td>3</td><td>BSBAHRM 1B</td><td>90.2</td><td>1.75</td><td>P</td><td>MELISSA GRACE DRETA.</td></tr>
+			<tr><td>GEN 123</td><td>THE CONTEMPORARY WORLD</td><td>3</td><td>BSBAHRM 1B</td><td>83.4</td><td>1.50</td><td>P</td><td>Mauro Berganin Laceogan</td></tr>
+			<tr><td>GEN 122</td><td>RIZAL COURSE</td><td>3</td><td>BSBAHRM 1B</td><td>93.3</td><td>2.00</td><td>P</td><td>NEIL JOSEPH GALLOS</td></tr>
+			<tr><td>HRM 122</td><td>ENVIRONMENTAL SCIENCE</td><td>3</td><td>BSBAHRM 1B</td><td>81.34</td><td>1.75</td><td>P</td><td>DANNY CABULAY</td></tr>
+			<tr><td>ISR 122</td><td>ACCTG: FOR PARTNERSHIP AND CORP: W/MFG</td><td>3</td><td>BSBAHRM 1B</td><td>86.34</td><td>2.25</td><td>P</td><td>JOHN PAUL MANCILLA</td></tr>
+			<tr><td>NTP 122</td><td>ROTC/CWTS</td><td>3</td><td>BSBAHRM 1B</td><td>81</td><td>3.00</td><td>P</td><td>JULIE ANN CONSUNJI</td></tr>
+			<tr><td>PEG 122</td><td>DANCING W/ RYTHMIC ACTIVITIES (2)</td><td>3</td><td>BSBAHRM 1B</td><td>84.44</td><td>2.25</td><td>P</td><td>DONA LIZA DUNGAN</td></tr>
+
+			<tr class="total-row">
+				<td colspan="2"><b>Total:</b></td>
+				<td><b>26</b></td>
+				<td colspan="2"><b>GWA:</b></td>
+				<td><b>87.18</b></td>
+				<td colspan="2"><b>2.00</b></td>
+			</tr>
+		</tbody>
+	</table>
+
+	<!-- REGISTRAR SIGNATURE -->
+	<div class="footer-sign">
+		<p>LESLIE GLENN E. SUNGA</p>
+		<p>UNIVERSITY REGISTRAR</p>
+		<br>
+		<p>CMU-RO-ED-002-REX 00</p>
+	</div>
+
+</div>
+
+<script>
+function logout() {
+	window.location.href = "Untitled-1.html";
+}
+</script>
+
+</body>
+</html>
